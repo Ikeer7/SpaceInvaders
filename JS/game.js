@@ -11,14 +11,14 @@ tileImage.onload = function () {
 };
 //tileImage.src = "images/bgPattern.png";
 
-var bottomMargin = 160;
+var bottomMargin = 80;
 var keysDown = {};
 
 
 
 var gameObjects = [];
 
-var ship = new player("images/ship.png",0,window.innerHeight-bottomMargin,0);
+var ship = new player("images/player/player.png",0,window.innerHeight-bottomMargin,0);
 
 addGameObject(ship);
 
