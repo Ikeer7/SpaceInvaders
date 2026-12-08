@@ -3,6 +3,7 @@ class playerShot extends gameObject{
 	{
 		super(imageSource,x,y,z);
 		this.speed = 256;
+		this.name = "playerShot";
 		
 	}
 	start()

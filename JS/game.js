@@ -25,6 +25,23 @@ addGameObject(ship);
 function addGameObject(go) {
     gameObjects.push(go);
 }
+var CheckCollision = function(gameObject1,gameObject2){
+	return(
+		gameObject1.x <= (gameObject2.x + 32)
+		&& gameObject2.x <= (gameObject1.x + 32)
+		&& gameObject1.y <= (gameObject2.y + 32)
+		&& gameObject2.y <= (gameObject1.y + 32)
+	);
+};
+var CollidedWithEnemy = function(gameObject1,gameObject2)
+{
+		if(CheckCollision(gameObject1,gameObject2))
+		{
+			gameObjects.splice(gameObjects.indexOf(gameObject1),1);
+			gameObjects.splice(gameObjects.indexOf(gameObject2),1);
+			
+		}
+};
 var checkWall = function (gameObject)
 {
 	var size = gameObject.img.width;             
@@ -74,6 +91,17 @@ function update(dt) {
 			gameObjects[i].update(dt);
 		}
     }
+	
+	// for(var i = 0; i<gameObjects.length;i++){
+		// for( var j= 1; i < gameObjects.length-1; j++){
+			// if(gameObjects[i].name == "playerShot" && gameObjects[j].name == "Enemy")
+			// {
+				// CollidedWithEnemy(gameObjects[i],gameObjects[j]);
+			// }
+		// }
+	// }
+	
+	
 }
 
 function render() {
