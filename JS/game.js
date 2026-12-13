@@ -44,10 +44,25 @@ var CollidedWithEnemy = function(gameObject1,gameObject2)
 		{
 			gameObjects.splice(gameObjects.indexOf(gameObject1),1);
 			gameObjects.splice(gameObjects.indexOf(gameObject2),1);
+			army.remove(gameObject2);
 			return true;
 		}
 		return false;
 };
+var collidedWithPlayer = function (gameObject1, gameObject2) {
+    if (CheckCollision(gameObject1, gameObject2)) {
+        gameObjects.splice(gameObjects.indexOf(gameObject1), 1);
+        if (gameObject2.health == 1) {
+            location.reload();
+        } else {
+            gameObject2.health--;
+			console.log(gameObject2.health);
+        }
+        return true;
+    }
+    return false;
+};
+
 var checkWall = function (gameObject)
 {
 	var size = gameObject.img.width;             
@@ -100,11 +115,16 @@ function update(dt) {
 	army.update(dt);
 
 	var shots = gameObjects.filter(go => go.name == "playerShot");
+	var enemyShots = gameObjects.filter(go => go.name == "enemyShot");
 	var enemies = gameObjects.filter(go => go.name == "Enemy");
+	
 
 	for(let shot of shots)
 	{
 		enemies.some(target => gameObjects.includes(target) && CollidedWithEnemy(shot,target));
+	}
+	for (let shot of enemyShots) {
+    collidedWithPlayer(shot, ship);
 	}
 }
 

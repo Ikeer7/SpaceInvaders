@@ -5,8 +5,9 @@ class player extends gameObject{
 		this.speed = 256;
 		this.name = "player";
 		this.isCharged = true;
-		this.recharge = 3.0;
+		this.recharge = 1.0;
 		this.deltaCharge = 0.0;
+		this.health = 3;
 	}
 	start()
 	{
@@ -33,7 +34,7 @@ class player extends gameObject{
 			shot.y = this.y - shot.img.height;
 			shot.imgReady = shot.isInitialized = true;
 			
-};
+			};
 			shot.start();
 			addGameObject(shot);
 			this.isCharged = false;

@@ -10,23 +10,43 @@ class enemyArmy{
 		this.speed = 40;
 		this.direction = 1;
 		this.dropDistance = 16;
+		
+		this.grid = [];
+		this.shootInterval = 1.0;
+		this.shootTimer = this.shootInterval;
+		
+		
 	}
 	create()
 	{
 		for(var row = 0; row < this.rows.length; row++)
 		{
+			this.grid[row] = [];
 			for(var column = 0; column < this.columns; column++)
 			{
 				var folder = "images/aliens/" + this.rows[row];
-				addGameObject(new enemy(
+				var e = new enemy(
 					folder + "/1.png",
 					folder + "/2.png",
 					this.x + column * this.spacingX,
 					this.y + row * this.spacingY,
-					0
-				));
+					0,
+					row,
+					column
+				);
+				this.grid[row][column] = e;
+				addGameObject(e);
 			}
 		}
+	}
+	remove(e){
+		this.grid[e.row][e.column] = null;
+	}
+	getShooter(column){
+		for(var row = this.grid.length - 1; row >= 0; row--){
+			if(this.grid[row][column]) return this.grid[row][column];
+		}
+		return null;
 	}
 	update(dt)
 	{
@@ -50,6 +70,24 @@ class enemyArmy{
 				go.x += step;
 			}
 		}
+		
+		this.shootTimer -= dt;
+        if (this.shootTimer <= 0) {
+            var shooters = [];
+            for (var c = 0; c < this.columns; c++) {
+                var s = this.getShooter(c);
+                if (s) shooters.push(s);
+            }
+            if (shooters.length > 0) {
+                var i = Math.floor(Math.random() * shooters.length);
+                shooters[i].shoot();
+            }
+            this.shootTimer = this.shootInterval;
+        }
 	}
+	
+	
+		
+	
 
 }
