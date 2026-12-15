@@ -5,9 +5,10 @@ class player extends gameObject{
 		this.speed = 256;
 		this.name = "player";
 		this.isCharged = true;
-		this.recharge = 1.0;
+		this.recharge = 0.0;
 		this.deltaCharge = 0.0;
 		this.health = 3;
+		
 	}
 	start()
 	{

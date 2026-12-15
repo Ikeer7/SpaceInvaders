@@ -1,6 +1,7 @@
 class enemyArmy{
 	constructor(x = 0, y = 0)
 	{
+		this.name = "enemyArmy";
 		this.x = x;
 		this.y = y;
 		this.rows = ["squid","crab","crab","octopus","octopus"];
@@ -15,8 +16,13 @@ class enemyArmy{
 		this.shootInterval = 1.0;
 		this.shootTimer = this.shootInterval;
 		
+		this.IsEmpty = false;
+		
 		
 	}
+	start(){
+	}
+	render(ctx){};
 	create()
 	{
 		for(var row = 0; row < this.rows.length; row++)
@@ -48,8 +54,18 @@ class enemyArmy{
 		}
 		return null;
 	}
+	restart(){
+			
+		for(var i = 0; i<this.rows.length;i++){
+			for(var j = 0; j<this.columns;j++){
+				if(this.grid[i][j] != null)return;
+			}
+		}
+		this.IsEmpty = true;
+	}
 	update(dt)
 	{
+		this.restart();
 		var enemies = gameObjects.filter(go => go.name == "Enemy");
 		var step = this.speed * this.direction * dt;
 		var touchesWall = enemies.some(go => go.x + step < 0 || go.x + step > canvas.width - go.img.width);
@@ -61,6 +77,7 @@ class enemyArmy{
 
 		for(let go of enemies)
 		{
+			
 			if(touchesWall)
 			{
 				go.y += this.dropDistance;
@@ -70,6 +87,7 @@ class enemyArmy{
 				go.x += step;
 			}
 		}
+		
 		
 		this.shootTimer -= dt;
         if (this.shootTimer <= 0) {
@@ -84,7 +102,11 @@ class enemyArmy{
             }
             this.shootTimer = this.shootInterval;
         }
+		
+		
+		
 	}
+	
 	
 	
 		

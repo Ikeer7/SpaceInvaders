@@ -22,8 +22,11 @@ var ship = new player("images/player/player.png",0,window.innerHeight-bottomMarg
 addGameObject(ship);
 
 var army = new enemyArmy(40,60);
-
+addGameObject(army);
 army.create();
+
+var score = 0;
+var difficulty =0;
 
 function addGameObject(go) {
     gameObjects.push(go);
@@ -45,6 +48,7 @@ var CollidedWithEnemy = function(gameObject1,gameObject2)
 			gameObjects.splice(gameObjects.indexOf(gameObject1),1);
 			gameObjects.splice(gameObjects.indexOf(gameObject2),1);
 			army.remove(gameObject2);
+			score += 10*(5-gameObject2.row) ;
 			return true;
 		}
 		return false;
@@ -107,16 +111,28 @@ function update(dt) {
 		if(gameObjects[i].name == "player"){
 		 gameObjects[i].update(dt,keysDown);
 		 checkWall(gameObjects[i]);
+		}else if(gameObjects[i].name == "enemyArmy"){
+			gameObjects[i].update(dt);
+			if(gameObjects[i].IsEmpty){
+			
+			console.log("Crea de nuevo");
+			gameObjects.splice(gameObjects.indexOf(gameObjects[i]),1);
+			var army = new enemyArmy(40,60);
+			army.create();
+			addGameObject(army);
+			
+		};
+			
 		}else{
 			gameObjects[i].update(dt);
 		}
     }
 	
-	army.update(dt);
 
 	var shots = gameObjects.filter(go => go.name == "playerShot");
 	var enemyShots = gameObjects.filter(go => go.name == "enemyShot");
 	var enemies = gameObjects.filter(go => go.name == "Enemy");
+	
 	
 
 	for(let shot of shots)
@@ -142,6 +158,20 @@ function render() {
     for (let go of gameObjects) {
 		go.render(ctx);
     }
+	
+	// Health
+	ctx.fillStyle = "rgb(250, 250, 250)";
+	ctx.font = "32px Georgia";
+	ctx.textAlign = "left";
+	ctx.textBaseline = "top";
+	ctx.fillText("Health " + ship.health, 32, 32);
+	
+	// Score
+	ctx.fillStyle = "rgb(250, 250, 250)";
+	ctx.font = "32px Georgia ";
+	ctx.textAlign = "left";
+	ctx.textBaseline = "top";
+	ctx.fillText("Score " + score, 32,64);
 }
 
 var lastTime = 0;
