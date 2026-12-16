@@ -37,6 +37,7 @@ class enemy extends gameObject{
 	}
 	update(dt)
 	{
+		console.log(this.y);
 		this.deltaFrame += dt;
 		if(this.deltaFrame >= this.frameTime && this.isInitialized && this.secondImgReady)
 		{

@@ -26,7 +26,8 @@ addGameObject(army);
 army.create();
 
 var score = 0;
-var difficulty =0;
+var EarthSurface = window.innerHeight-100;
+
 
 function addGameObject(go) {
     gameObjects.push(go);
@@ -44,7 +45,8 @@ var CheckCollision = function(gameObject1,gameObject2){
 var CollidedWithEnemy = function(gameObject1,gameObject2)
 {
 		if(CheckCollision(gameObject1,gameObject2))
-		{
+		{	
+			army.difficulty += 0.1;
 			gameObjects.splice(gameObjects.indexOf(gameObject1),1);
 			gameObjects.splice(gameObjects.indexOf(gameObject2),1);
 			army.remove(gameObject2);
@@ -107,23 +109,18 @@ function start() {
 
 function update(dt) {
 
+	
     for (var i = 0;i<gameObjects.length;i++) {
 		if(gameObjects[i].name == "player"){
 		 gameObjects[i].update(dt,keysDown);
 		 checkWall(gameObjects[i]);
-		}else if(gameObjects[i].name == "enemyArmy"){
+		} else if (gameObjects[i].name == "enemyArmy") {
 			gameObjects[i].update(dt);
-			if(gameObjects[i].IsEmpty){
-			
-			console.log("Crea de nuevo");
-			gameObjects.splice(gameObjects.indexOf(gameObjects[i]),1);
-			var army = new enemyArmy(40,60);
-			army.create();
-			addGameObject(army);
-			
-		};
-			
-		}else{
+			if (gameObjects[i].IsEmpty) {
+			gameObjects[i].reset();
+		}
+		}
+		else{
 			gameObjects[i].update(dt);
 		}
     }
@@ -140,7 +137,10 @@ function update(dt) {
 		enemies.some(target => gameObjects.includes(target) && CollidedWithEnemy(shot,target));
 	}
 	for (let shot of enemyShots) {
-    collidedWithPlayer(shot, ship);
+		collidedWithPlayer(shot, ship);
+	}
+	for (let enemy of enemies){
+		if(enemy.y >= EarthSurface) location.reload();
 	}
 }
 
